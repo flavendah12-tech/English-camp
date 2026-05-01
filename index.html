@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English Grammar Learning Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 font-sans"><!-- NAVBAR --><nav class="bg-white shadow p-4 flex justify-between">
+  <h1 class="font-bold text-xl">Grammar Academy</h1>
+  <div class="space-x-4">
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('levels')">Levels</button>
+    <button onclick="showPage('resources')">Resources</button>
+    <button onclick="showPage('tests')">Tests</button>
+  </div>
+</nav><div class="max-w-6xl mx-auto p-6">  <!-- HOME -->  <div id="home">
+    <h2 class="text-2xl font-bold mb-4">Welcome</h2>
+    <p>This platform provides structured English grammar lessons, schemes of work, and assessments.</p>
+  </div>  <!-- LEVELS -->  <div id="levels" class="hidden">
+    <h2 class="text-2xl font-bold mb-4">Beginner Level (8 Weeks)</h2><div class="space-y-3">
+  <button onclick="toggle('week1')" class="bg-white p-3 w-full text-left rounded-xl shadow">Week 1: Nouns</button>
+  <div id="week1" class="hidden bg-gray-100 p-4 rounded">
+    <ul class="list-disc ml-6">
+      <li onclick="loadLesson('nouns1')" class="cursor-pointer">Class 1: Common vs Proper Nouns</li>
+      <li onclick="loadLesson('nouns2')" class="cursor-pointer">Class 2: Countable vs Uncountable</li>
+      <li>Class 3: Practice + Test</li>
+    </ul>
+  </div>
+
+  <button onclick="toggle('week2')" class="bg-white p-3 w-full text-left rounded-xl shadow">Week 2: Nouns Advanced</button>
+  <div id="week2" class="hidden bg-gray-100 p-4 rounded">
+    <ul class="list-disc ml-6">
+      <li onclick="loadLesson('plurals')" class="cursor-pointer">Class 1: Plurals</li>
+      <li>Class 2: Collective nouns</li>
+      <li>Class 3: Possessives + Test</li>
+    </ul>
+  </div>
+</div>
+
+  </div>  <!-- LESSON DISPLAY -->  <div id="lesson" class="hidden mt-6 bg-white p-6 rounded-2xl shadow">
+    <h2 id="lessonTitle" class="text-xl font-bold mb-4"></h2>
+    <div id="lessonContent"></div>
+  </div>  <!-- RESOURCES -->  <div id="resources" class="hidden">
+    <h2 class="text-2xl font-bold mb-4">Resources</h2>
+    <ul class="list-disc ml-6">
+      <li>Download Worksheets</li>
+      <li>Lesson Slides</li>
+      <li>Practice Exercises</li>
+    </ul>
+  </div>  <!-- TESTS -->  <div id="tests" class="hidden">
+    <h2 class="text-2xl font-bold mb-4">Tests</h2>
+    <button onclick="loadTest()" class="bg-blue-500 text-white px-4 py-2 rounded">Load Weekly Test</button>
+    <div id="testContent" class="mt-4"></div>
+  </div></div><script>
+function toggle(id){
+  document.getElementById(id).classList.toggle('hidden');
+}
+
+function showPage(page){
+  ['home','levels','resources','tests','lesson'].forEach(p=>{
+    document.getElementById(p).classList.add('hidden');
+  });
+  document.getElementById(page).classList.remove('hidden');
+}
+
+function loadLesson(topic){
+  showPage('lesson');
+  const title = document.getElementById('lessonTitle');
+  const content = document.getElementById('lessonContent');
+
+  if(topic==='nouns1'){
+    title.innerText = 'Common vs Proper Nouns';
+    content.innerHTML = `
+      <p><strong>Definition:</strong> A noun names a person, place or thing.</p>
+      <p><strong>Common nouns:</strong> general names (boy, city)</p>
+      <p><strong>Proper nouns:</strong> specific names (John, Nairobi)</p>
+      <h3 class='font-bold mt-4'>Exercise</h3>
+      <p>Identify the nouns: "Mary went to school in Nairobi."</p>
+    `;
+  }
+
+  if(topic==='nouns2'){
+    title.innerText = 'Countable vs Uncountable Nouns';
+    content.innerHTML = `
+      <p>Countable nouns can be counted (apple, book).</p>
+      <p>Uncountable nouns cannot be counted (water, sugar).</p>
+      <h3 class='font-bold mt-4'>Exercise</h3>
+      <p>Classify: rice, car, milk, chair</p>
+    `;
+  }
+
+  if(topic==='plurals'){
+    title.innerText = 'Plural Nouns';
+    content.innerHTML = `
+      <p>Add -s or -es to form plurals.</p>
+      <p>Irregular: child → children</p>
+      <h3 class='font-bold mt-4'>Exercise</h3>
+      <p>Write plurals: box, baby, man</p>
+    `;
+  }
+}
+
+function loadTest(){
+  document.getElementById('testContent').innerHTML = `
+    <h3 class='font-bold'>Weekly Test</h3>
+    <p>1. Identify the noun: "The cat sat on the mat."</p>
+    <p>2. Write the plural of "child"</p>
+    <p>3. Is "milk" countable or uncountable?</p>
+  `;
+}
+</script></body>
+</html>
